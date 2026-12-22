@@ -104,9 +104,9 @@
   </div>
 
   <p class="lede">
-    I model gas flows where the continuum assumption breaks down &mdash; rocket plumes expanding
-    into vacuum, transport inside low-pressure chambers, spacecraft surfaces in low Earth orbit.
-    My work couples continuum CFD to direct simulation Monte Carlo across four orders of magnitude
+    I model gas flows where the continuum assumption breaks down. Rocket plumes expanding into
+    vacuum, transport inside low-pressure chambers, spacecraft surfaces in low Earth orbit. My
+    work couples continuum CFD to direct simulation Monte Carlo across four orders of magnitude
     in density, and runs at scale on national supercomputers.
   </p>
   <p class="lede">
@@ -126,7 +126,8 @@
   <li>
     <b>Coupled continuum&rarr;rarefied simulation</b>
     <span>OpenFOAM to SPARTA pipelines spanning collisional nozzle flow through to free-molecular
-    vacuum transport, on up to 448 MPI ranks.</span>
+    vacuum transport, from a 0.5 mm throat out to a target 1 km away. Production campaigns
+    run on up to 1,120 MPI ranks at TACC.</span>
   </li>
   <li>
     <b>Plume impingement &amp; orbital debris</b>
@@ -137,9 +138,24 @@
   <li>
     <b>Surrogate-based design optimization</b>
     <span>Gaussian-process surrogates and Bayesian optimization over expensive kinetic solvers,
-    with cheap screening filters and documented validity limits. Extending into machine-learning
-    surrogates of the full CFD&ndash;DSMC chain, so design can be optimized against the mission
-    objective rather than a nozzle-level proxy.</span>
+    with cheap screening filters and documented validity limits. Machine-learning surrogates of
+    the full CFD&ndash;DSMC chain rank candidate designs by the moment they deliver to the target,
+    which is the quantity the mission cares about.</span>
+  </li>
+  <li>
+    <b>Making expensive simulation cheap</b>
+    <span>An axisymmetric version of the plume chain runs at 1/57 to 1/99 of the three-dimensional
+    cost and agrees with it to about 1% on the target moment. A staged screen puts every candidate
+    through a cheap CFD filter, then 2-D DSMC, then 3-D DSMC for the leaders only, and discards
+    about half the designs before any DSMC runs. The solver hand-off itself is good to 0.03%.</span>
+  </li>
+  <li>
+    <b>Verification</b>
+    <span>I test solvers against cases with exact answers before I trust them. One of those tests
+    showed that a production solver I had been using left viscous heating out of its energy
+    equation: zero frictional heating where the analytical answer is 120.9 K. A corrected solver
+    matches the analytical case to 0.02%. I have marked my own results downstream of that solver
+    provisional until the corrected runs are finished.</span>
   </li>
 </ul>
 
@@ -161,7 +177,7 @@
     <span class="me">A. S. Tiwari</span>, S. Nair, D. B. Goldstein.
     &ldquo;<a href="https://arc.aiaa.org/doi/10.2514/1.A36079">Single- and multinozzle plume
     impingement to detumble space debris</a>.&rdquo;
-    <span class="venue">Journal of Spacecraft and Rockets</span>, 2024.
+    <span class="venue">Journal of Spacecraft and Rockets</span> 62(3):945&ndash;954, 2025.
   </li>
   <li>
     <span class="me">A. S. Tiwari</span>, S. Kumar.
@@ -182,6 +198,11 @@
     AIAA SciTech Forum, 2025.
   </li>
   <li>
+    Burtsev, Fiaz, <span class="me">Tiwari</span>, Underwood, Mullins, Goldstein.
+    &ldquo;Effects of hyperthermal atomic oxygen and surface topology on germanium coatings used
+    to reduce drag in low Earth orbit.&rdquo; ChemRxiv preprint, November 2026.<span class="tag">Under review</span>
+  </li>
+  <li>
     R. You, <span class="me">A. S. Tiwari</span>, S. A. Kinnas.
     &ldquo;<a href="https://onepetro.org/SNAMETOS/proceedings/TOS22/1-TOS22/D011S003R005/484611">Viscous
     vorticity equation (VISVE) model applied to oscillatory turbulent flow around a cylinder</a>.&rdquo;
@@ -196,7 +217,7 @@
   <figcaption>
     Wakes behind cylinders of five cross-sections in a flowing soap film, visualised by thin-film
     interference. Acoustic perturbation shifts where the primary vortex street transitions into a
-    secondary one &mdash; by up to 25% of the transition location for rhomboid cylinders.
+    secondary one, by up to 25% of the transition location for rhomboid cylinders.
     Presented at the APS Division of Fluid Dynamics
     <a href="https://gfm.aps.org/">Gallery of Fluid Motion</a>, 2023, with Prof. Sanjay Kumar
     (IIT Kanpur). The underlying study is the <em>Physics of Fluids</em> featured article above.
@@ -223,7 +244,7 @@
 
 
 <footer>
-  Austin, Texas &middot; Last updated October 2026
+  Austin, Texas &middot; Last updated December 2026
 </footer>
 
 </div>

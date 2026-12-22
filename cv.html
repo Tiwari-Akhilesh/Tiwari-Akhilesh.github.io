@@ -91,7 +91,7 @@
     <div class="what">
       <b>PhD, Aerospace Engineering</b>
       <div class="where">The University of Texas at Austin &middot; GPA 3.95/4 &middot; Advisor: Prof. David B. Goldstein</div>
-      <ul><li>Dissertation on nozzle shape and array optimization for plume-directed momentum transfer in space-debris detumbling.</li></ul>
+      <ul><li>Dissertation on nozzle shape and array optimization for plume-directed momentum transfer in space-debris detumbling. Proposal delivered December 2026.</li></ul>
     </div>
   </li>
   <li class="entry">
@@ -119,9 +119,12 @@
       <div class="where">Computational Fluid Physics Lab, UT Austin</div>
       <ul>
         <li>Built a coupled continuum&rarr;rarefied pipeline (OpenFOAM sonicFoam &rarr; SPARTA DSMC) spanning four orders of magnitude in gas density.</li>
-        <li>Ran production DSMC campaigns on 448 MPI ranks on TACC Stampede3, with Knudsen-based adaptive refinement to 15&ndash;25M cells and ~48M particles.</li>
+        <li>Ran production DSMC campaigns on up to 1,120 MPI ranks on TACC Stampede3, with Knudsen-based adaptive refinement to 37M cells and ~4&times;10<sup>8</sup> particles.</li>
         <li>Quantified the effect of surface temperature and gas&ndash;surface interaction models on momentum and energy transfer; developed a hybrid surface-optimization method giving 46% drag reduction in low Earth orbit.</li>
-        <li>Applying Gaussian-process surrogates and Bayesian optimization to converging&ndash;diverging micro-nozzle design; developing neural-network surrogates for the same problem.</li>
+        <li>Applying Gaussian-process surrogates and Bayesian optimization to converging&ndash;diverging micro-nozzle design, ranking candidates by the moment delivered to the target; developing neural-network surrogates for the same problem.</li>
+        <li>Cut the cost of the plume chain by 1/57 to 1/99 with an axisymmetric formulation agreeing to about 1% on the target moment, and built a staged screen that discards about half of candidate designs before any DSMC run. Validated the solver hand-off to 0.03%.</li>
+        <li>Found that a production CFD solver omitted viscous heating from its energy equation, using a case with an exact analytical solution; verified a corrected solver to 0.02% and marked the affected downstream results provisional.</li>
+        <li>Archived 2,865 runs (819.5 GB) and built a 1,777-file reproducible data package in which every file carries its checksum and source run.</li>
         <li>Automated a 1,400-simulation campaign with an industry partner using a templated Python framework with a 219-test regression suite.</li>
       </ul>
     </div>
@@ -174,8 +177,13 @@
 <ul class="pubs">
   <li><span class="me">A. S. Tiwari</span>, A. Moreno, S. Nair, J. Neal, T. C. Underwood, D. B. Goldstein, P. Varghese. &ldquo;<a href="https://www.sciencedirect.com/science/article/pii/S0094576526003486">Space debris detumbling via plume impingement: off-pointing, atmosphere, and backscatter effects</a>.&rdquo; <span class="venue">Acta Astronautica</span> 247:691&ndash;705, 2026.</li>
   <li>S. Nair, J. Neal, A. Moreno, <span class="me">A. S. Tiwari</span>, et al. &ldquo;<a href="https://arc.aiaa.org/doi/full/10.2514/1.A36421">Computational and experimental investigation of nozzle plume impingement for detumbling orbital debris</a>.&rdquo; <span class="venue">Journal of Spacecraft and Rockets</span>, 2026.</li>
-  <li><span class="me">A. S. Tiwari</span>, S. Nair, D. B. Goldstein. &ldquo;<a href="https://arc.aiaa.org/doi/10.2514/1.A36079">Single- and multinozzle plume impingement to detumble space debris</a>.&rdquo; <span class="venue">Journal of Spacecraft and Rockets</span>, 2024.</li>
+  <li><span class="me">A. S. Tiwari</span>, S. Nair, D. B. Goldstein. &ldquo;<a href="https://arc.aiaa.org/doi/10.2514/1.A36079">Single- and multinozzle plume impingement to detumble space debris</a>.&rdquo; <span class="venue">Journal of Spacecraft and Rockets</span> 62(3):945&ndash;954, 2025.</li>
   <li><span class="me">A. S. Tiwari</span>, S. Kumar. &ldquo;<a href="https://doi.org/10.1063/5.0137038">Effect of acoustic perturbation on vortex street transition in a flowing soap film</a>.&rdquo; <span class="venue">Physics of Fluids</span>, 2023.<span class="tag">Featured article</span></li>
+</ul>
+
+<h2>Preprints and manuscripts under review</h2>
+<ul class="pubs">
+  <li>Burtsev, Fiaz, <span class="me">Tiwari</span>, Underwood, Mullins, Goldstein. &ldquo;Effects of hyperthermal atomic oxygen and surface topology on germanium coatings used to reduce drag in low Earth orbit.&rdquo; ChemRxiv preprint, November 2026. Under review.</li>
 </ul>
 
 <h2>Conference papers and presentations</h2>
@@ -196,7 +204,7 @@
   <dt>CFD and numerical methods</dt>
   <dd>OpenFOAM (sonicFoam, custom boundary conditions and function objects), ANSYS Fluent, finite volume method, compressible and transient flows, k&ndash;&omega; SST, gmsh</dd>
   <dt>HPC and scientific software</dt>
-  <dd>Linux, SLURM, MPI (production runs to 448 ranks), Python (NumPy, SciPy, Jinja2, pytest), multi-GB parallel I/O, ParaView, VTK, Tecplot, MATLAB, LaTeX</dd>
+  <dd>Linux, SLURM, MPI (production runs to 1,120 ranks), Python (NumPy, SciPy, Jinja2, pytest), multi-GB parallel I/O, ParaView, VTK, Tecplot, MATLAB, LaTeX</dd>
   <dt>Optimization and data-driven modeling</dt>
   <dd>Bayesian optimization, Gaussian-process surrogate modeling, Latin hypercube design of experiments, PyTorch, verification and validation</dd>
   <dt>Experimental</dt>
@@ -248,7 +256,7 @@
 </ul>
 
 <footer>
-  Last updated October 2026 &middot; <a href="index.html">tiwariakhilesh.com</a>
+  Last updated December 2026 &middot; <a href="index.html">tiwariakhilesh.com</a>
 </footer>
 
 </div>
